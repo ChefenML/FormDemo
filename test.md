@@ -119,4 +119,3 @@ direction RL
 	SubProject --> Project
 	Project --> User
 ```
-
