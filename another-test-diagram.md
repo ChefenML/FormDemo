@@ -2,7 +2,7 @@
 
 ```mermaid
 classDiagram
-Direction TB
+Direction tb
     namespace Config {
         class LoginInterceptor {
             +PreHandle()
