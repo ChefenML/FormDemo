@@ -1,3 +1,6 @@
+### Klasse diagram
+
+```mermaid
 classDiagram
     direction LR
 
@@ -58,3 +61,4 @@ classDiagram
     SubProjectService --> ProjectRepository
     UserService --> UserRepository
     HealthService --> HealthRepository
+```
