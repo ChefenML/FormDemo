@@ -2,7 +2,7 @@
 
 ```mermaid
 classDiagram
-    direction RL
+    direction TB
 
     class LoginInterceptor {
         +preHandle()
