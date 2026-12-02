@@ -1,121 +1,121 @@
 ## Klassediagram
+
 ```mermaid
 classDiagram
-direction RL
-    namespace Config {
-        class LoginInterceptor {
-            +preHandle()
-        }
-        class SecurityConfig {
-            +passwordEncoder()
-        }
-        class WebConfig {
-            +addInterceptors()
-        }
+    direction RL
+
+    class LoginInterceptor {
+        +preHandle()
+    }
+    class SecurityConfig {
+        +passwordEncoder()
+    }
+    class WebConfig {
+        +addInterceptors()
     }
 
-    namespace Exceptions {
-        class ExceptionTypes {
-            +InvalidInputException
-            +InvalidLoginException
-			+ForbiddenException
-            +NotFoundException
-        }
-        class GlobalExceptionHandler {
-            +handleNotFound()
-			+handleForbidden()
-            +handleDatabaseError()
-        }
-    }
-    namespace Model {
-		class Project {
-		- id : Integer 
-    	- managerId : String
-    	- name : String
-    	- description : Integer 
-    	- startDate : LocalDate
-    	- deadline : LocalDate
-		}
-		class Role {
-            - MANAGER : ENUM
-            - EMPLOYEE : ENUM
-        }
-		class SubProject {
-		- id : Integer 
-    	- projectId : Integer 
-    	- name : String
-    	- status : String 
-		- hours : Integer 
-    	- startDate : LocalDate
-    	- deadline : LocalDate
-		}
-        class User {
-            -id : Integer
-            -name : String
-            -email : String
-            -passwordHash : String
-            -role : Role
-        }
-       
-    }
-    namespace Controller {
-        class HomeController {
-            +index() GET
-			+health() GET
-        }
-		class ProjectController {
-			+list() GET
-			+showCreateForm() GET
-			+create() POST
-		}
-        class UserController {
-            +showLoginForm() GET
-            +showEmployeeForm() GET
-            +createEmployee() POST
-            +login() POST
-            +logout() POST
-        }
+    class InvalidInputException
+    class InvalidLoginException
+    class ForbiddenException
+    class NotFoundException
+    class GlobalExceptionHandler {
+        +handleNotFound()
+        +handleForbidden()
+        +handleDatabaseError()
     }
 
-    namespace Service {
-		class HealthService {
-			+databaseStatus()
-		}
-		class ProjectService{
-			+requireCanCreate()
-			+create()
-			+getProjects()
-		}
-		class SubProjectService{
-			+create()
-		}
-        class UserService {
-            +login()
-            +requireManager()
-			+createEmployee()
-        }
+    class Project {
+        -id : Integer
+        -managerId : Integer
+        -name : String
+        -description : String
+        -startDate : LocalDate
+        -deadline : LocalDate
+    }
+    class Role {
+        <<enumeration>>
+        MANAGER
+        EMPLOYEE
+    }
+    class SubProject {
+        -id : Integer
+        -projectId : Integer
+        -name : String
+        -status : String
+        -hours : Integer
+        -startDate : LocalDate
+        -deadline : LocalDate
+    }
+    class User {
+        -id : Integer
+        -name : String
+        -email : String
+        -passwordHash : String
+        -role : Role
     }
 
-    namespace Repository {
-        class HealthRepository {
-			+isDatabaseUp()
-		}
-		class ProjectRepository {
-			+save()
-			+findByManagerId()
-		}
-		class SubProjectRepository {
-			+save()
-			+findSubProjectByProjectId()
-		}
-		class UserRepository {
-            +findByEmail()
-            +save()
-        }
+    class HomeController {
+        +index()
+        +health()
     }
-	ExceptionTypes --> GlobalExceptionHandler
+    class ProjectController {
+        +list()
+        +showCreateForm()
+        +create()
+    }
+    class UserController {
+        +showLoginForm()
+        +showEmployeeForm()
+        +createEmployee()
+        +login()
+        +logout()
+    }
+
+    class HealthService {
+        +databaseStatus()
+    }
+    class ProjectService {
+        +requireCanCreate()
+        +create()
+        +getProjects()
+    }
+    class SubProjectService {
+        +create()
+    }
+    class UserService {
+        +login()
+        +requireManager()
+        +createEmployee()
+    }
+
+    class HealthRepository {
+        +isDatabaseUp()
+    }
+    class ProjectRepository {
+        +save()
+        +findByManagerId()
+    }
+    class SubProjectRepository {
+        +save()
+        +findSubProjectByProjectId()
+    }
+    class UserRepository {
+        +findByEmail()
+        +save()
+    }
+
+    ProjectController --> ProjectService
+    UserController --> UserService
+    HomeController --> HealthService
+
+    ProjectService --> ProjectRepository
+    SubProjectService --> SubProjectRepository
+    SubProjectService --> ProjectRepository
+    UserService --> UserRepository
+    HealthService --> HealthRepository
+
+    SubProject --> Project
+    Project --> User
     User --> Role
-	Controller --> Service --> Repository
-	SubProject --> Project
-	Project --> User
-```
+    GlobalExceptionHandler ..> NotFoundException
+    GlobalExceptionHandler ..> ForbiddenException
