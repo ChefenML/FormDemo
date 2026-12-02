@@ -114,7 +114,7 @@ classDiagram
     UserService --> UserRepository
     HealthService --> HealthRepository
 
-    SubProject --> Project
+    Project "1" --> "0..*" SubProject : has subprojects
     Project --> User
     User --> Role
     GlobalExceptionHandler ..> NotFoundException
