@@ -15,7 +15,7 @@ direction RL
     }
 
     namespace Exceptions {
-        class ExceptionTypes["Exceptions"] {
+        class ExceptionTypes {
             +InvalidInputException
             +InvalidLoginException
 			+ForbiddenException
