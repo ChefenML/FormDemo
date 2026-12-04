@@ -1,4 +1,4 @@
-### 1. Domænemodel og relationer
+### 1. Model
 
 ```mermaid
 classDiagram
