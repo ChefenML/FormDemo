@@ -3,7 +3,7 @@
 ```mermaid
 classDiagram
     direction LR
-
+namespace Model {
     class User {
         -id : Integer
         -name : String
@@ -16,7 +16,8 @@ classDiagram
         MANAGER
         EMPLOYEE
     }
-
+}
+    namespace Model {
     class Project {
         -id : Integer
         -managerId : Integer
@@ -34,6 +35,7 @@ classDiagram
         -startDate : LocalDate
         -deadline : LocalDate
     }
+}
 
     User --> Role
     User "1" --> "0..*" Project
