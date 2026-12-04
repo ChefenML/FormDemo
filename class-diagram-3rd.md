@@ -35,9 +35,9 @@ classDiagram
         -deadline : LocalDate
     }
 
-    User --> Role : has role
-    User "1" --> "0..*" Project : manages
-    Project "1" --> "0..*" SubProject : contains
+    User --> Role
+    User "1" --> "0..*"
+    Project "1" --> "0..*"
 ```
 
 ### 2. Controller, Service og Repository
