@@ -36,8 +36,8 @@ classDiagram
     }
 
     User --> Role
-    User "1" --> "0..*"
-    Project "1" --> "0..*"
+    User "1" --> "0..*" Project
+    Project "1" --> "0..*" SubProject
 ```
 
 ### 2. Controller, Service og Repository
