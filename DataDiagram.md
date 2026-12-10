@@ -1,5 +1,5 @@
 ```mermaid
-flowchart LR
+flowchart TD
     User([Manager i Browser])
 
     subgraph F1 [1. Opret Project]
