@@ -1,15 +1,15 @@
 ```mermaid
 flowchart TD
-    User([Manager i Browser])
+    User([Bruger i Browser])
 
-    subgraph F1 [1. Opret Project]
-        P_UI[Thymeleaf: Nyt Project]
-        P_Ctrl[ProjectController]
-        P_Srv[ProjectService]
-        P_Repo[ProjectRepository]
-        DB_P[(project)]
+    subgraph F1 [1. Opret Ny Bruger]
+        P_UI[Thymeleaf: Ny Bruger]
+        P_Ctrl[UserController]
+        P_Srv[UserService]
+        P_Repo[UserRepository]
+        DB_P[(User)]
 
-        P_UI -->|POST project| P_Ctrl --> P_Srv --> P_Repo -->|INSERT| DB_P
+        P_UI -->|POST User| P_Ctrl --> P_Srv --> P_Repo -->|INSERT| DB_P
     end
 User --> F1
 ```
