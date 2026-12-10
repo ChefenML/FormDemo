@@ -1,6 +1,6 @@
 ```mermaid
 flowchart TD
-    User([Bruger i Browser])
+   // User([Bruger i Browser])
 
     subgraph F1 [1. Opret Ny Bruger]
         P_UI[Thymeleaf: Ny Bruger]
@@ -11,5 +11,5 @@ flowchart TD
 
         P_UI -->|POST User| P_Ctrl --> P_Srv --> P_Repo -->|INSERT| DB_P
     end
-User --> F1
+//User --> F1
 ```
