@@ -1,3 +1,4 @@
+```mermaid
 flowchart TD
     %% Aktør og UI
     User([Bruger / Manager i Browser])
@@ -42,3 +43,4 @@ flowchart TD
     Service -->|17. Model data| Controller
     Controller -->|18. Renderer HTML| UI_View
     UI_View -->|19. Viser opgave & medarbejdere| User
+```
