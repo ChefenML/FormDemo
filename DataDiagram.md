@@ -11,7 +11,7 @@ flowchart TD
     Repo[TaskRepository<br/>JdbcTemplate SQL]
 
     %% Databasetabeller
-    DB_Sub[(sub_project)]
+    DB_Sub[(project)]
     DB_Task[(task)]
     DB_TaskUser[(task_user<br/>task_id, user_id)]
 
