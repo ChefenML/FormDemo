@@ -26,7 +26,7 @@ flowchart TB
 
         subgraph Model ["«package» model"]
             M1[Project / SubProject]
-            M2[Task / SubProjectStatus]
+            M2[Task / SubProject]
             M3[User / Role]
         end
 
@@ -43,7 +43,6 @@ flowchart TB
     Ctrl -.->|«use»| Model
     Srv -.->|«use»| Model
     Repo -.->|«use»| Model
-
+```
     Ctrl -.->|«use»| Exc
     Srv -.->|«use»| Exc
-```
