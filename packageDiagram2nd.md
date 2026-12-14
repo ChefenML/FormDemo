@@ -43,6 +43,9 @@ flowchart TB
     Ctrl -.->|«use»| Model
     Srv -.->|«use»| Model
     Repo -.->|«use»| Model
+
+    Ctrl -.->|«use»| Exc
+    Srv -.->|«use»| Exc
 ```
     Ctrl -.->|«use»| Exc
     Srv -.->|«use»| Exc
