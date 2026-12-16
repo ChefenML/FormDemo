@@ -46,6 +46,6 @@ flowchart TB
 
     Ctrl -.->|«use»| Exc
     Srv -.->|«use»| Exc
-```
     Ctrl -.->|«use»| Exc
     Srv -.->|«use»| Exc
+```
