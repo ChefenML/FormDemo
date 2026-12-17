@@ -1,5 +1,5 @@
 ```mermaid
-flowchart TD
+flowchart LR
     B1[Bruger udfylder formular på skærmen] -->|POST| Ctrl[UserController]
 
     subgraph Lag ["Trelagsflow"]
