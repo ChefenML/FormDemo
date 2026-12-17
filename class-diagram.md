@@ -37,6 +37,7 @@ classDiagram
             +clean(String input)$ String
             +requireName(String name, String message)$ void
             +requireDescription(String description)$ void
+            +requirePeriod(LocalDate start, LocalDate deadline)$ void
         }
     }
 
