@@ -59,7 +59,6 @@ classDiagram
             -String name
             -LocalDate startDate
             -LocalDate deadline
-            -WorkStatus status
         }
         class SubProject {
             -Integer id
