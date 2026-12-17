@@ -1,5 +1,5 @@
 ```mermaid
-classDiagram LR
+classDiagram
     namespace controller {
         class UserController {
             +login(String email, String password, HttpSession, Model) String
