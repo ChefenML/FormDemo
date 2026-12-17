@@ -1,27 +1,32 @@
 ```mermaid
 classDiagram
     namespace controller {
+        class ProjectController {
+            +createProject(...) String
+            +showProject(...) String
+        }
+        class SubProjectController {
+            +createSubProject(...) String
+        }
         class UserController {
             +login(String email, String password, HttpSession, Model) String
-        }
-        class TaskController {
-            +createTask(...) String
-            +updateTask(...) String
         }
     }
 
     namespace service {
+        class ProjectService {
+            -ProjectRepository projectRepository
+            +createProject(...) Project
+        }
+        class SubProjectService {
+            -SubProjectRepository subProjectRepository
+            -ProjectRepository projectRepository
+            +createSubProject(...) SubProject
+        }
         class UserService {
             -UserRepository userRepository
             -PasswordEncoder passwordEncoder
             +login(String email, String rawPassword) User
-            +requireCompetenceInList(Integer competenceId) void
-        }
-        class TaskService {
-            -TaskRepository taskRepository
-            -UserService userService
-            -cleanAndValidate(Task form) Task
-            -requireDeadlineInside(SubProject subProject, LocalDate deadline) void
         }
         class RoleCheck {
             <<utility>>
@@ -36,36 +41,25 @@ classDiagram
     }
 
     namespace repository {
+        class ProjectRepository {
+            +save(Project project) Project
+        }
+        class SubProjectRepository {
+            +save(SubProject subProject) SubProject
+        }
         class UserRepository {
             +findByEmail(String cleanEmail) Optional~User~
             +findPasswordHash(Integer userId) Optional~String~
         }
-        class TaskRepository {
-            +save(Task task) Task
-            +findBySubProjectId(Integer subProjectId) List~Task~
-        }
-        class TaskAssignmentRepository {
-            +assignUserToTask(Integer taskId, Integer userId) void
-        }
     }
 
     namespace model {
-        class User {
-            -Integer id
-            -String name
-            -String email
-            -Role role
-        }
-        class Role {
-            <<enumeration>>
-            MANAGER
-            EMPLOYEE
-        }
         class Project {
             -Integer id
             -String name
             -LocalDate startDate
             -LocalDate deadline
+            -WorkStatus status
         }
         class SubProject {
             -Integer id
@@ -73,6 +67,7 @@ classDiagram
             -String name
             -LocalDate startDate
             -LocalDate deadline
+            -WorkStatus status
         }
         class Task {
             -Integer id
@@ -90,29 +85,41 @@ classDiagram
             NOT_STARTED
             IN_PROGRESS
             DONE
+            -String label
+            +getLabel() String
         }
-        class Competence {
+        class User {
             -Integer id
             -String name
+            -String email
+            -Role role
+        }
+        class Role {
+            <<enumeration>>
+            MANAGER
+            EMPLOYEE
         }
     }
 
+    ProjectController --> ProjectService
+    SubProjectController --> SubProjectService
     UserController --> UserService
-    TaskController --> TaskService
 
+    ProjectService --> ProjectRepository
+    SubProjectService --> SubProjectRepository
+    SubProjectService --> ProjectRepository
     UserService --> UserRepository
-    TaskService --> TaskRepository
-    TaskService --> TaskAssignmentRepository
-    TaskService --> UserService
-    TaskService ..> InputRules
+
+    ProjectService ..> RoleCheck
+    SubProjectService ..> RoleCheck
+    ProjectService ..> InputRules
+    SubProjectService ..> InputRules
     UserService ..> InputRules
-    TaskService ..> RoleCheck
-    UserService ..> RoleCheck
 
     SubProject --> Project : tilhører
     Task --> SubProject : tilhører
     Task --> Task : underopgave
-    Task --> Competence : kræver
+    SubProject --> WorkStatus
     Task --> WorkStatus
     User --> Role
 ````
