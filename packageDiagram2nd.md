@@ -1,5 +1,5 @@
 ```mermaid
-flowchart TB
+flowchart LR
     subgraph Root ["dk.ek.smartprojectplanner"]
         direction TB
 
