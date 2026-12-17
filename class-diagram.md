@@ -2,11 +2,11 @@
 classDiagram
     namespace controller {
         class ProjectController {
-            +createProject(...) String
-            +showProject(...) String
+            +create(...) String
+            +list(...) String
         }
         class SubProjectController {
-            +createSubProject(...) String
+            +create(...) String
         }
         class UserController {
             +login(String email, String password, HttpSession, Model) String
@@ -16,12 +16,12 @@ classDiagram
     namespace service {
         class ProjectService {
             -ProjectRepository projectRepository
-            +createProject(...) Project
+            +create(...) Project
         }
         class SubProjectService {
             -SubProjectRepository subProjectRepository
             -ProjectRepository projectRepository
-            +createSubProject(...) SubProject
+            +create(...) SubProject
         }
         class UserService {
             -UserRepository userRepository
