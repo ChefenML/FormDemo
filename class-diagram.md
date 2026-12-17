@@ -118,7 +118,7 @@ classDiagram
 
     SubProject --> Project : tilhører
     Task --> SubProject : tilhører
-    Task --> Task : underopgave
+    Task --> Task : SubTask
     SubProject --> WorkStatus
     Task --> WorkStatus
     User --> Role
